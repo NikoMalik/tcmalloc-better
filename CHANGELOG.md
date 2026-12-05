@@ -7,6 +7,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.1.20] - 2026-12-05
+
+### Other
+
+- libtcmalloc-sys 0.1.15: tcmalloc 1e1b273, abseil-cpp 20260526.0
+- background actions really run now, `needs_process_background_actions` is true on Linux
+- add `TCMalloc::per_cpu_caches_active`
+
 ## [0.1.19](https://github.com/maratik123/tcmalloc-better/compare/tcmalloc-better-v0.1.18...tcmalloc-better-v0.1.19) - 2025-06-16
 
 ### Fixed

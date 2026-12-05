@@ -7,6 +7,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.1.15] - 2026-12-05
+
+### Other
+
+- update tcmalloc to google/tcmalloc 1e1b273 (2026-12-05) and abseil-cpp to 20260526.0
+- move the madvise hugepage patch to tcmalloc/internal/system_allocator
+- rewrite `BridgePrepareReallocAligned` on top of `TCMallocInternalMallocSize`
+- declare the extension internals as strong symbols, background actions were never linked
+- add `PerCpuCachesActive`
+
 ## [0.1.14](https://github.com/maratik123/tcmalloc-better/compare/libtcmalloc-sys-v0.1.13...libtcmalloc-sys-v0.1.14) - 2025-06-16
 
 ### Other
