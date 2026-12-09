@@ -31,6 +31,8 @@
 #[cfg(feature = "extension")]
 #[cfg_attr(docsrs, doc(cfg(feature = "extension")))]
 mod extension;
+#[cfg(feature = "extension")]
+pub use extension::LimitKind;
 
 use core::alloc::{GlobalAlloc, Layout};
 

@@ -7,6 +7,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- `TCMalloc::numeric_property` for allocator counters like `generic.current_allocated_bytes`
+- `TCMalloc::release_memory_to_system`, `TCMalloc::stats`
+- `TCMalloc::memory_limit` and `TCMalloc::set_memory_limit` with `LimitKind`
+- getters and setters for the largest per-CPU cache and the background release rate
+
 ## [0.1.20] - 2026-12-05
 
 ### Other
