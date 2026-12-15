@@ -58,6 +58,11 @@ numa_aware = []
 deprecated_perthread = []
 ## Use legacy locking. See [TCMalloc docs](https://github.com/google/tcmalloc/blob/master/docs/design.md#tcmalloc-backend)
 legacy_locking = []
+## Align `operator new` to 8 bytes (`-fnew-alignment=8`), which selects size classes in steps of 8 bytes (24, 40, 56, ...)
+## instead of 16, so small allocations waste less memory. Requests that need 16 bytes still get them.
+new_align_8 = []
+## Build without `-fstack-protector`
+no_stack_protector = []
 
 #! ### Logical Page Sizes (These features are mutually exclusive).
 #! Larger page size leads to greater performance in expense to increased fragmentation.

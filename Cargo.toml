@@ -1,6 +1,6 @@
 [package]
 name = "tcmalloc-better"
-version = "0.1.21"
+version = "0.1.22"
 edition = "2024"
 rust-version = "1.87.0"
 description = "A Rust wrapper over Google's TCMalloc memory allocator"
@@ -49,6 +49,10 @@ deprecated_perthread = ["libtcmalloc-sys/deprecated_perthread"]
 ## Use legacy locking backend (which is not TLB-aware)
 ## See [TCMalloc docs](https://github.com/google/tcmalloc/blob/master/docs/design.md#tcmalloc-backend)
 legacy_locking = ["libtcmalloc-sys/legacy_locking"]
+## Size classes in steps of 8 bytes instead of 16 (`-fnew-alignment=8`), less waste on small allocations
+new_align_8 = ["libtcmalloc-sys/new_align_8"]
+## Build TCMalloc without `-fstack-protector`
+no_stack_protector = ["libtcmalloc-sys/no_stack_protector"]
 ## Use TCMalloc's realloc instead of default [`GlobalAlloc::realloc`].
 ## Caveats: All memory deallocations will use the slower unsized `TCMallocInternalDeleteAligned`
 ## (which accesses slow page map).

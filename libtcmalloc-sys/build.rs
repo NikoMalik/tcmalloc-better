@@ -312,7 +312,6 @@ fn compile(src_dir: impl AsRef<Path>) {
     for flag in [
         "-fno-canonical-system-headers",
         "-no-canonical-prefixes",
-        "-fstack-protector",
         "-Wcast-qual",
         "-Wconversion-null",
         "-Wformat-security",
@@ -343,6 +342,16 @@ fn compile(src_dir: impl AsRef<Path>) {
         "-Wno-ignored-attributes",
     ] {
         cc.flag_if_supported(flag);
+    }
+    if env::var_os("CARGO_FEATURE_NO_STACK_PROTECTOR").is_none() {
+        cc.flag_if_supported("-fstack-protector");
+    }
+    if env::var_os("CARGO_FEATURE_NEW_ALIGN_8").is_some() {
+        if cc.get_compiler().is_like_clang() {
+            cc.flag("-fnew-alignment=8");
+        } else {
+            cc.flag("-faligned-new=8");
+        }
     }
     cc.compile("tcmalloc");
 }
