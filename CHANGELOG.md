@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Fixed
+
+- sampled allocations no longer walk the stack,abseil's frame pointer unwinder followed a garbage rbp from code built without frame pointers (prebuilt Rust std) past the top of the stack and crashed,heap profiles keep sizes but have no stacks now
+
 ### Added
 
 - `TCMalloc::numeric_property` for allocator counters like `generic.current_allocated_bytes`

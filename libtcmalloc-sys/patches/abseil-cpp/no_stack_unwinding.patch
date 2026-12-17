@@ -1,0 +1,14 @@
+diff --git a/absl/debugging/internal/stacktrace_config.h b/absl/debugging/internal/stacktrace_config.h
+--- a/absl/debugging/internal/stacktrace_config.h
++++ b/absl/debugging/internal/stacktrace_config.h
+@@ -26,6 +26,10 @@
+ #if defined(ABSL_STACKTRACE_INL_HEADER)
+ #error ABSL_STACKTRACE_INL_HEADER cannot be directly set
+ 
++#elif 1
++#define ABSL_STACKTRACE_INL_HEADER \
++  "absl/debugging/internal/stacktrace_unimplemented-inl.inc"
++
+ #elif defined(_WIN32)
+ #define ABSL_STACKTRACE_INL_HEADER \
+     "absl/debugging/internal/stacktrace_win32-inl.inc"
